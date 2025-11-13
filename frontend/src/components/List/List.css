@@ -1,0 +1,79 @@
+.list-container {
+  background-color: #0d1b2a; 
+  color: #e0e6ed; 
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  max-width: 900px;
+  margin: 30px auto;
+  transition: all 0.3s ease-in-out;
+}
+
+.list-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #a8dadc;
+}
+
+.list-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.list-table th,
+.list-table td {
+  padding: 12px;
+  border-bottom: 1px solid #1b263b;
+  text-align: left;
+}
+
+.list-table th {
+  background-color: #1b263b;
+  color: #f1faee;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+.list-table tr:hover {
+  background-color: #1e3a5f;
+  cursor: pointer;
+}
+
+.list-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.list-actions button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.list-actions .edit {
+  background-color: #457b9d;
+  color: #fff;
+}
+
+.list-actions .edit:hover {
+  background-color: #5ca0d3;
+}
+
+.list-actions .delete {
+  background-color: #e63946;
+  color: #fff;
+}
+
+.list-actions .delete:hover {
+  background-color: #ff4c5b;
+}
+
+.empty-list {
+  text-align: center;
+  padding: 20px;
+  color: #9aa5b1;
+}

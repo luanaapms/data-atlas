@@ -19,8 +19,8 @@ export const createContinente = async (req: Request, res: Response) => {
       data: { nome, descricao },
     });
     res.status(201).json(continente);
-  } catch (error) {
-    res.status(500).json({ error: "Erro ao criar continente" });
+  } catch (e) {
+    res.status(500).json({ error: `Erro ao criar continente ${e}` });
   }
 };
 

@@ -1,0 +1,45 @@
+.home-container {
+  display: flex;
+  height: 100vh;
+  background-color: #0d1b2a;
+  color: #e0e6ed;
+}
+
+.home-left {
+  display: flex;
+  align-items: center;
+  padding: 3rem;
+  
+}
+
+.mapa {
+  width: 100%;
+  object-fit: cover;
+  
+}
+
+.home-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px;
+}
+
+.home-right h1 {
+  color: #a8dadc;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.home-right p {
+  color: #ccd6f6;
+  margin-bottom: 40px;
+}
+
+.card-container {
+  display: flex;
+  gap: 20px;
+}

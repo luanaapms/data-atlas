@@ -1,0 +1,19 @@
+.card-menu {
+  background-color: #1b263b;
+  padding: 20px 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.3s;
+}
+
+.card-menu:hover {
+  transform: translateY(-5px);
+  background-color: #2a3e63;
+}
+
+.card-menu h3 {
+  color: #f1faee;
+  margin: 0;
+  text-align: center;
+}
