@@ -1,6 +1,17 @@
 ## Data Atlas 🌍
-O Data Atlas é um projeto voltado para o gerenciamento e visualização de dados geográficos e demográficos — como continentes, países e cidades. <br>
+O <strong> Data Atlas </strong> é um projeto voltado para o gerenciamento e visualização de dados geográficos e demográficos, como continentes, países e cidades.
 O objetivo é criar uma aplicação completa (frontend + backend) para consulta e cadastro dessas informações, promovendo organização e acesso eficiente aos dados. <br>
+
+---
+
+### 🛠️ Funcionalidades
+
+- **Cadastro de Continentes**: Permite criar, visualizar, atualizar e excluir Continentes.
+- **Cadastro de Países**: Permite criar, visualizar, atualizar e excluir Países. Cada país está vinculado a um continente.
+- **Cadastro de Cidades**: Permite criar, visualizar, atualizar e excluir Cidades. Cada cidade está vinculada a um país. 
+- **Integração com APIs Externas**: Integração com APIs para fornecer dados como informações de países, moedas, clima, e mapas.
+
+---
 
 ### 🖥️ Frontend
 
@@ -83,4 +94,9 @@ npm run dev
 ```
 
 ---
+
+### APIs Externas 🌐
+- **REST Countries API**: Fornece informações sobre nome, moeda e bandeira.
+- **Leaflet**: Biblioteca para criação de mapas interativos e visualizações geográficas.
+
 
