@@ -27,6 +27,17 @@ a {
   color: #1f4fa0;
 }
 
-button {
-  font-family: inherit;
+.app-root {
+  display: flex; 
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 60px;
+  padding: 24px;
+  box-sizing: border-box;
+  transition: margin-left 180ms ease;
+  display: flex;
+  justify-content: center; 
 }

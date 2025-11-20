@@ -14,7 +14,7 @@ function HomePage() {
 
       <div className="home-right">
         <h1>Data Atlas</h1>
-        <p>Explore e gerencie informações de continentes, países e cidades.</p>
+        <p>Explore e gerencie informações geográficas de todo o mundo</p>
 
         <div className="card-container">
           <CardMenu title="Continentes" onClick={() => navigate("/continentes")} />

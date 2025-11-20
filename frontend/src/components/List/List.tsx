@@ -9,6 +9,7 @@ interface ListProps<T> {
   onDelete: (id: number) => void;
   filterKey?: keyof T;
   itemsPerPage?: number;
+  extraButton?: React.ReactNode;
 }
 
 function List<T extends { id: number }>({
@@ -19,6 +20,7 @@ function List<T extends { id: number }>({
   onDelete,
   filterKey,
   itemsPerPage = 5,
+  extraButton,
 }: ListProps<T>) {
   const [filter, setFilter] = useState("");
   const [page, setPage] = useState(1);
@@ -55,6 +57,7 @@ function List<T extends { id: number }>({
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
           />
+          {extraButton && <div className="extra-actions">{extraButton}</div>}
         </div>
       )}
 
@@ -72,15 +75,31 @@ function List<T extends { id: number }>({
             {paginated.length > 0 ? (
               paginated.map((item) => (
                 <tr key={item.id}>
-                  {columns.map((col) => (
-                    <td key={String(col.key)}>{String(item[col.key])}</td>
-                  ))}
+                  {columns.map((col) => {
+                    const value = item[col.key];
+
+                    const isImage =
+                      typeof value === "string" &&
+                      (value.startsWith("http") || value.startsWith("https"));
+
+                    return (
+                      <td key={String(col.key)}>
+                        {isImage ? (
+                          <img
+                            src={value}
+                            alt="imagem"
+                            style={{ width: 40, height: 25, objectFit: "cover" }}
+                          />
+                        ) : (
+                          String(value)
+                        )}
+                      </td>
+                    );
+                  })}
+
                   <td className="actions">
                     <button onClick={() => onEdit(item)}>Editar</button>
-                    <button
-                      className="delete"
-                      onClick={() => onDelete(item.id)}
-                    >
+                    <button className="delete" onClick={() => onDelete(item.id)}>
                       Excluir
                     </button>
                   </td>
