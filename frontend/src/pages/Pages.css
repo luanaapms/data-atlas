@@ -148,6 +148,10 @@ label {
   width: 100%;
   margin-bottom: 12px;
 }
+.filter-row-continent {
+  max-width: 450px;
+  margin: "0 auto 20px" 
+}
 
 .filter-input {
   width: 60%;

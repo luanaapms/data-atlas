@@ -22,6 +22,7 @@ const City: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [editing, setEditing] = useState<Cidade | null>(null);
   const [paises, setPaises] = useState<Pais[]>([]);
+  const [paisSelecionado, setPaisSelecionado] = useState<string>("");
 
   const [form, setForm] = useState({
     id: "",
@@ -122,6 +123,10 @@ const City: React.FC = () => {
     { key: "paisId" as const, label: "País" },
   ];
 
+  const cidadesFiltradas = paisSelecionado
+    ? cidades.filter((cidade) => String(cidade.paisId) === paisSelecionado)
+    : cidades;
+
   return (
     <div className="city-page">
 
@@ -207,12 +212,28 @@ const City: React.FC = () => {
         </div>
       )}
 
-      {loading ? (
+       {loading ? (
         <p>Carregando...</p>
       ) : (
+        <>
+          <div
+            className="filter-row-continent">            
+            <select
+              className="input"
+              value={paisSelecionado}
+              onChange={(e) => setPaisSelecionado(e.target.value)}
+            >
+              <option value="">Todos os países</option>
+              {paises.map((p) => (
+                <option key={p.id} value={String(p.id)}>
+                  {p.nome}
+                </option>
+              ))}
+            </select>
+          </div>
         <List<Cidade>
           title="Cidades"
-          data={cidades}
+          data={cidadesFiltradas}
           columns={columns}
           onEdit={handleEdit}
           onDelete={handleDelete}
@@ -223,7 +244,8 @@ const City: React.FC = () => {
               <i className="bi bi-plus-circle-fill"></i>
             </button>
           }
-        />
+          />
+        </>
       )}
     </div>
   );
